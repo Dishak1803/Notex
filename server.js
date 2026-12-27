@@ -112,9 +112,9 @@ app.post("/send-otp", async (req, res) => {
       text: `Your OTP is ${otp}. Expires in 5 minutes.`
     });
     res.json({ success: true });
-  } catch(e) {
+ } catch(e) {
     console.error(e);
-    res.json({ success: false, error: "Failed to send OTP" });
+    res.json({ success: false, error: e.message });
   }
 });
 
