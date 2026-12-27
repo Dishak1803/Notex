@@ -92,7 +92,12 @@ function requireLogin(req, res, next) {
 
 // ── EMAIL ──────────────────────────────────────────────────────────────────────
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 10000,
   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
 });
 
@@ -112,9 +117,9 @@ app.post("/send-otp", async (req, res) => {
       text: `Your OTP is ${otp}. Expires in 5 minutes.`
     });
     res.json({ success: true });
- } catch(e) {
-    console.error(e);
-    res.json({ success: false, error: e.message });
+  } catch(e) {
+    console.error("OTP error:", e);
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
